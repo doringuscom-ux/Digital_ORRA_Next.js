@@ -15,9 +15,10 @@ const FacebookIcon = ({ className }) => (
   </svg>
 );
 
-const TwitterIcon = ({ className }) => (
+const YoutubeIcon = ({ className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+    <path d="m10 15 5-3-5-3z" />
   </svg>
 );
 
@@ -131,7 +132,7 @@ export default function Footer({ hideCta = false }) {
             <div className="flex items-center justify-center md:justify-start gap-3 mt-2">
               {[
                 { name: 'Facebook', href: 'https://www.facebook.com/digitalorra', Icon: FacebookIcon, color: 'hover:text-blue-400 hover:border-blue-400/60 hover:bg-blue-500/15 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)]' },
-                { name: 'Twitter', href: 'https://x.com/Digital_ORRA', Icon: TwitterIcon, color: 'hover:text-cyan-400 hover:border-cyan-400/60 hover:bg-cyan-500/15 hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]' },
+                { name: 'YouTube', href: 'https://www.youtube.com/@digitalorra', Icon: YoutubeIcon, color: 'hover:text-red-500 hover:border-red-500/60 hover:bg-red-500/15 hover:shadow-[0_0_15px_rgba(239,68,68,0.4)]' },
                 { name: 'Instagram', href: 'https://www.instagram.com/digitalorra/', Icon: InstagramIcon, color: 'hover:text-pink-400 hover:border-pink-400/60 hover:bg-pink-500/15 hover:shadow-[0_0_15px_rgba(236,72,153,0.4)]' },
                 { name: 'LinkedIn', href: 'https://www.linkedin.com/company/digitalorra', Icon: LinkedinIcon, color: 'hover:text-sky-400 hover:border-sky-400/60 hover:bg-sky-500/15 hover:shadow-[0_0_15px_rgba(14,165,233,0.4)]' }
               ].map((Social, idx) => (
