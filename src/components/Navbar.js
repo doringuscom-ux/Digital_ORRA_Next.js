@@ -32,7 +32,7 @@ export default function Navbar({ lightTheme = false }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -73,7 +73,7 @@ export default function Navbar({ lightTheme = false }) {
                 : "bg-white/90 border border-slate-200 shadow-[0_4px_25px_rgba(15,23,42,0.08)] backdrop-blur-xl"
               : scrolled
                 ? "bg-[#070D1E]/95 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl"
-                : "bg-[#070D1E]/80 border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
+                : "bg-[#070D1E]/95 lg:bg-[#070D1E]/80 border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-2xl"
             }`}
         >
           {/* Brand Logo */}

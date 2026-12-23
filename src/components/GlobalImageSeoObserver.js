@@ -81,6 +81,8 @@ export default function GlobalImageSeoObserver() {
     const timeoutId2 = setTimeout(enrichImages, 2500);
 
     // MutationObserver to catch lazy-loaded / asynchronously fetched images
+    // (debounced: a full-page image scan on every DOM change is costly on phones)
+    let pendingScan = null;
     const observer = new MutationObserver((mutations) => {
       let hasNewImg = false;
       for (const m of mutations) {
@@ -90,7 +92,8 @@ export default function GlobalImageSeoObserver() {
         }
       }
       if (hasNewImg) {
-        enrichImages();
+        clearTimeout(pendingScan);
+        pendingScan = setTimeout(enrichImages, 300);
       }
     });
 
@@ -99,6 +102,7 @@ export default function GlobalImageSeoObserver() {
     return () => {
       clearTimeout(timeoutId);
       clearTimeout(timeoutId2);
+      clearTimeout(pendingScan);
       observer.disconnect();
     };
   }, [pathname]);

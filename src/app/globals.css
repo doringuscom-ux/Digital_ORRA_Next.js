@@ -323,3 +323,37 @@ html { zoom: var(--z); }
 /* Full-viewport utilities must stay one real screen tall when zoomed */
 .min-h-screen { min-height: calc(100vh / var(--z)); }
 .h-screen { height: calc(100vh / var(--z)); }
+
+/* ============================================================
+   PHONES & TABLETS: keep the GPU load low
+   Huge blur() filters (100px+), especially animated ones, and
+   stacked backdrop-filters freeze or crash iOS Safari and weaker
+   Android devices. Same glow, drawn as a cheap radial fade instead.
+   ============================================================ */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+  [class*=" blur-["],
+  [class*=" blur-2xl"],
+  [class*=" blur-3xl"],
+  .proc-bg-orb,
+  .port-bg-orb {
+    filter: none !important;
+    animation: none !important;
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* No blur behind the glass buttons, so tint them for readability */
+  .btn-glass { background: rgba(10, 17, 40, 0.65); }
+
+  /* Re-rasterising a 60px shadow on every float frame is expensive */
+  .animate-float img {
+    filter: none !important;
+  }
+}

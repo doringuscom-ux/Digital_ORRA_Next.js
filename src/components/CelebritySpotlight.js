@@ -90,7 +90,11 @@ export default function CelebritySpotlight() {
                   <div className="absolute inset-0 bg-[var(--color-primary-pink)]/20 blur-[100px] rounded-full z-0 pointer-events-none"></div>
 
                   <img 
-                    src="/RAKESH.png" 
+                    src="/rakesh.opt.webp"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
                     alt="Rakesh Bedi - Digital ORRA" 
                     className="w-full h-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] relative z-20"
                   />

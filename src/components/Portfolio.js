@@ -150,6 +150,8 @@ export default function Portfolio() {
                   >
                     <div className={`port-image-wrapper relative ${isLogo ? 'is-logo-card' : ''}`}>
                       <img 
+                        loading="lazy"
+                        decoding="async"
                         src={item.image} 
                         alt={item.title} 
                         className={`port-image ${isLogo ? 'port-image-logo' : ''}`} 

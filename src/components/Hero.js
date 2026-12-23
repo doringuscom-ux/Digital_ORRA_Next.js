@@ -60,7 +60,10 @@ export default function Hero() {
           suppressHydrationWarning
           className="w-full h-full object-cover absolute inset-0 z-20 scale-100"
         >
+          {/* Phones/tablets: light 720p H.264, hardware-decoded on every iPhone */}
+          <source src="/hero-bg-mobile.mp4" type="video/mp4" media="(max-width: 1024px)" />
           <source src="/hero-bg.webm" type="video/webm" />
+          <source src="/hero-bg-mobile.mp4" type="video/mp4" />
         </video>
         {/* Deep bottom fade so video never cuts awkwardly across text or buttons */}
         <div className="absolute inset-x-0 bottom-0 h-48 sm:h-64 bg-gradient-to-t from-[#0A1128] via-[#0A1128]/80 to-transparent z-20 pointer-events-none"></div>

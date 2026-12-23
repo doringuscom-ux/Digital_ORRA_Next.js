@@ -2,20 +2,20 @@
 import React from 'react';
 
 const partnerLogos = [
-  { name: 'Nexa', src: '/LOGO/nexa.webp', scaleClass: 'scale-100 group-hover:scale-110' },
-  { name: 'Shivjot', src: '/LOGO/shivjot.webp', scaleClass: 'scale-[1.3] sm:scale-[1.35] group-hover:scale-[1.4]' },
-  { name: 'Morni Hilltop', src: '/LOGO/morni.webp', scaleClass: 'scale-105 group-hover:scale-115' },
-  { name: 'PBT', src: '/LOGO/pbt.png', scaleClass: 'scale-105 group-hover:scale-115' },
+  { name: 'Nexa', src: '/LOGO/opt/nexa.webp', scaleClass: 'scale-100 group-hover:scale-110' },
+  { name: 'Shivjot', src: '/LOGO/opt/shivjot.webp', scaleClass: 'scale-[1.3] sm:scale-[1.35] group-hover:scale-[1.4]' },
+  { name: 'Morni Hilltop', src: '/LOGO/opt/morni.webp', scaleClass: 'scale-105 group-hover:scale-115' },
+  { name: 'PBT', src: '/LOGO/opt/pbt.webp', scaleClass: 'scale-105 group-hover:scale-115' },
   { name: 'Orra Prop', src: '/LOGO/orra prop.svg', scaleClass: 'scale-100 group-hover:scale-110' },
   { name: 'DST', src: '/LOGO/DST.webp', scaleClass: 'scale-90 group-hover:scale-100' },
   { name: 'HBN', src: '/LOGO/hbn.webp', scaleClass: 'scale-[1.65] sm:scale-[1.75] group-hover:scale-[1.85]' },
-  { name: 'Dental Wire', src: '/LOGO/Denteal Wire.png', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
-  { name: 'TGL', src: '/LOGO/TGL.png', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
-  { name: 'Orchid Salon', src: '/LOGO/Orchid SAlon.png', scaleClass: 'scale-105 group-hover:scale-115' },
-  { name: 'Radhya Hillscape', src: '/LOGO/radhya.png', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
-  { name: 'The Orchid Residency', src: '/LOGO/Orchid.png', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
-  { name: 'Hotel Score', src: '/LOGO/Hotel Score.png', scaleClass: 'scale-[1.15] sm:scale-[1.2] group-hover:scale-[1.25]' },
-  { name: 'Art Addict Tattoo', src: '/LOGO/Art Addict Tattoo.png', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
+  { name: 'Dental Wire', src: '/LOGO/opt/dental-wire.webp', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
+  { name: 'TGL', src: '/LOGO/opt/tgl.webp', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
+  { name: 'Orchid Salon', src: '/LOGO/opt/orchid-salon.webp', scaleClass: 'scale-105 group-hover:scale-115' },
+  { name: 'Radhya Hillscape', src: '/LOGO/opt/radhya.webp', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
+  { name: 'The Orchid Residency', src: '/LOGO/opt/orchid.webp', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
+  { name: 'Hotel Score', src: '/LOGO/opt/hotel-score.webp', scaleClass: 'scale-[1.15] sm:scale-[1.2] group-hover:scale-[1.25]' },
+  { name: 'Art Addict Tattoo', src: '/LOGO/opt/art-addict-tattoo.webp', scaleClass: 'scale-[1.25] sm:scale-[1.3] group-hover:scale-[1.35]' },
   { name: 'SK', src: '/LOGO/sk.webp', scaleClass: 'scale-110 group-hover:scale-120' },
 ];
 
@@ -57,7 +57,8 @@ export default function ClientRibbon({
           className="flex animate-marquee group-hover/marquee:[animation-play-state:paused] items-center gap-5 sm:gap-7 w-max py-3"
           style={{ animationDuration: '45s' }}
         >
-          {[...partnerLogos, ...partnerLogos, ...partnerLogos, ...partnerLogos].map((partner, index) => (
+          {/* Exactly 3 copies: the marquee keyframe shifts by one third */}
+          {[...partnerLogos, ...partnerLogos, ...partnerLogos].map((partner, index) => (
             <div
               key={index}
               className="w-[170px] sm:w-[200px] md:w-[220px] h-[78px] sm:h-[88px] bg-white rounded-2xl overflow-hidden shadow-[0_8px_25px_rgba(0,0,0,0.25)] flex-shrink-0 flex items-center justify-center p-3 sm:p-3.5 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] border border-white/20 transition-all duration-300 cursor-pointer group"
@@ -67,6 +68,7 @@ export default function ClientRibbon({
                 alt={`${partner.name} - Digital ORRA Partner`}
                 className={`max-h-[85%] max-w-[88%] object-contain transition-transform duration-300 ${partner.scaleClass}`}
                 loading="lazy"
+                decoding="async"
               />
             </div>
           ))}
