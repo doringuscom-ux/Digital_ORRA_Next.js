@@ -357,3 +357,49 @@ html { zoom: var(--z); }
     filter: none !important;
   }
 }
+
+/* ============================================================
+   HOMEPAGE: skip rendering (and animating) sections that are far
+   off screen. The heights are only placeholders until a section has
+   been rendered once (content height, without padding);
+   they keep the scrollbar steady.
+   ============================================================ */
+.home-sections > section ~ :is(section, footer) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto var(--cv-h, 900px);
+}
+/* An open popup is position:fixed inside its section, which containment would trap */
+.home-sections > section:has(> .fixed) {
+  content-visibility: visible !important;
+}
+.home-sections > #about { --cv-h: 1075px; }
+.home-sections > #spotlight { --cv-h: 454px; }
+.home-sections > .client-ribbon { --cv-h: 223px; }
+.home-sections > #services { --cv-h: 597px; }
+.home-sections > #process { --cv-h: 380px; }
+.home-sections > #portfolio { --cv-h: 1611px; }
+.home-sections > #reviews { --cv-h: 823px; }
+.home-sections > #faq { --cv-h: 1284px; }
+.home-sections > footer { --cv-h: 1081px; }
+@media (min-width: 768px) {
+  .home-sections > #about { --cv-h: 1058px; }
+  .home-sections > #spotlight { --cv-h: 912px; }
+  .home-sections > .client-ribbon { --cv-h: 212px; }
+  .home-sections > #services { --cv-h: 659px; }
+  .home-sections > #process { --cv-h: 351px; }
+  .home-sections > #portfolio { --cv-h: 3094px; }
+  .home-sections > #reviews { --cv-h: 878px; }
+  .home-sections > #faq { --cv-h: 1143px; }
+  .home-sections > footer { --cv-h: 1090px; }
+}
+@media (min-width: 1280px) {
+  .home-sections > #about { --cv-h: 620px; }
+  .home-sections > #spotlight { --cv-h: 646px; }
+  .home-sections > .client-ribbon { --cv-h: 216px; }
+  .home-sections > #services { --cv-h: 623px; }
+  .home-sections > #process { --cv-h: 464px; }
+  .home-sections > #portfolio { --cv-h: 738px; }
+  .home-sections > #reviews { --cv-h: 587px; }
+  .home-sections > #faq { --cv-h: 1091px; }
+  .home-sections > footer { --cv-h: 730px; }
+}

@@ -24,7 +24,7 @@ export default function ClientRibbon({
   subHeadline = "OUR PARTNERS & CLIENTS"
 }) {
   return (
-    <section className="relative w-full py-10 sm:py-12 bg-gradient-to-b from-[#0A1028] via-[#0E1738] to-[#0A1128] overflow-hidden border-t border-b border-white/10 z-20">
+    <section className="client-ribbon relative w-full py-10 sm:py-12 bg-gradient-to-b from-[#0A1028] via-[#0E1738] to-[#0A1128] overflow-hidden border-t border-b border-white/10 z-20">
 
       {/* Background Ambient Glow & Grid Accent */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:44px_44px] pointer-events-none z-0"></div>

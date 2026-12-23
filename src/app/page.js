@@ -18,7 +18,7 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0A1128] flex flex-col">
+    <main className="home-sections min-h-screen bg-[#0A1128] flex flex-col">
       <DynamicSeoHead path="/" />
       <Navbar />
       <Hero />

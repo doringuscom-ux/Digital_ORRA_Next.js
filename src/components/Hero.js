@@ -3,15 +3,15 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Certified from './Certified';
 
-export default function Hero() {
-  const words = [
-    "Digital Reality.",
-    "Brand Dominance.",
-    "Business Growth.",
-    "Viral Impact."
-  ];
-  const prefix = "Transforming Ideas into ";
+const words = [
+  "Digital Reality.",
+  "Brand Dominance.",
+  "Business Growth.",
+  "Viral Impact."
+];
 
+// Own component so each typed letter re-renders only this text, not the whole hero
+function TypingText() {
   const [wordIndex, setWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -40,6 +40,16 @@ export default function Hero() {
 
     return () => clearTimeout(timeout);
   }, [currentText, isDeleting, wordIndex]);
+
+  return (
+    <span className="text-gradient drop-shadow-[0_0_30px_rgba(234,0,122,0.6)]">
+      {currentText || words[0]}
+    </span>
+  );
+}
+
+export default function Hero() {
+  const prefix = "Transforming Ideas into ";
 
   return (
     <section className="relative w-full min-h-screen flex flex-col justify-end bg-[#0A1128] overflow-hidden pt-44 md:pt-56 pb-8 sm:pb-2">
@@ -79,9 +89,7 @@ export default function Hero() {
             {prefix}
           </span>
           <span className="inline-flex items-center">
-            <span className="text-gradient drop-shadow-[0_0_30px_rgba(234,0,122,0.6)]">
-              {currentText || words[0]}
-            </span>
+            <TypingText />
             {/* Blinking Cyber Cursor */}
             <span className="inline-block w-[3px] md:w-[4px] h-[1em] bg-pink-500 ml-1 animate-pulse rounded-full" />
           </span>

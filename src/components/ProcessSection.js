@@ -146,7 +146,7 @@ export default function ProcessSection() {
 
   // Auto Slider Timer (Rotates every 2 seconds = 2000ms, pauses ONLY on mouse hover)
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || !isVisible) return; // no re-renders while off screen
 
     const timer = setInterval(() => {
       setSlideDirection('next');
@@ -158,7 +158,7 @@ export default function ProcessSection() {
     }, 3000);
 
     return () => clearInterval(timer);
-  }, [isPaused, totalSteps]);
+  }, [isPaused, isVisible, totalSteps]);
 
   const nodeRefs = useRef({});
   const timelineWrapperRef = useRef(null);
