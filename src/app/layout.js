@@ -119,11 +119,8 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        {/* Google tag (gtag.js) */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=AW-11104822865"
-        />
+        {/* Google tag (gtag.js): commands queue in dataLayer right away; the heavy library
+            (~380 KB) loads on first interaction or 2.5s after page load, whichever is first */}
         <Script
           id="google-analytics"
           strategy="afterInteractive"
@@ -138,6 +135,24 @@ export default async function RootLayout({ children }) {
                 gtag('config', '${gaMeasurementId}');
                 window.__gaConfigured = true;
               }` : ""}
+
+              (function () {
+                var loaded = false;
+                var events = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+                function loadGtag() {
+                  if (loaded) return;
+                  loaded = true;
+                  events.forEach(function (e) { removeEventListener(e, loadGtag); });
+                  var s = document.createElement('script');
+                  s.async = true;
+                  s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-11104822865';
+                  document.head.appendChild(s);
+                }
+                events.forEach(function (e) { addEventListener(e, loadGtag, { passive: true }); });
+                function afterLoad() { setTimeout(loadGtag, 2500); }
+                if (document.readyState === 'complete') afterLoad();
+                else addEventListener('load', afterLoad);
+              })();
             `,
           }}
         />

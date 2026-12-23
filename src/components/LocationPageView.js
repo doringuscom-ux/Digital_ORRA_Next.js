@@ -39,7 +39,7 @@ import {
   Code2,
   Video,
   Users2
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function LocationPageView({ page, slug }) {
   if (!page) return null;

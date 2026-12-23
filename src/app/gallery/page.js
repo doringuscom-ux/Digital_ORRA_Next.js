@@ -12,7 +12,7 @@ import {
   ChevronRight,
   Camera,
   Maximize2
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function GalleryPage() {
   const [gallery, setGallery] = useState([]);

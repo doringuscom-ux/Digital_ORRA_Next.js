@@ -20,7 +20,7 @@ import {
   MessageSquare,
   AlertCircle,
   ChevronDown
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function ContactInquiriesPage() {
   const router = useRouter();

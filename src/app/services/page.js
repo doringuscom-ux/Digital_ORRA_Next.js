@@ -33,7 +33,7 @@ import {
   Check,
   SearchCheck,
   BarChart3
-} from 'lucide-react';
+} from '@/lib/icons';
 import { servicesData } from '../../data/servicesData';
 
 const iconMap = {

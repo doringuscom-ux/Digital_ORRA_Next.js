@@ -19,7 +19,7 @@ import {
   Tag,
   Home,
   ChevronRight
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function BlogsPage() {
   const [blogs, setBlogs] = useState([]);

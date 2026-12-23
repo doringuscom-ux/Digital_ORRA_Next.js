@@ -15,7 +15,7 @@ import {
   X,
   Camera,
   Save
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminGalleryPage() {
   const [gallery, setGallery] = useState([]);

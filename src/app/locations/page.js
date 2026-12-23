@@ -25,7 +25,7 @@ import {
   Megaphone,
   Code2,
   Palette
-} from "lucide-react";
+} from "@/lib/icons";
 
 // Intelligent service detector & aesthetic theme mapper
 function getServiceTheme(title = "", slug = "") {

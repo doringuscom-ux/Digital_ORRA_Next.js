@@ -21,7 +21,7 @@ import {
   MessageCircle,
   Building2,
   BadgeCheck
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function ScanQrPage() {
 

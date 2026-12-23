@@ -5,7 +5,7 @@ import {
   Globe, Search, Share2, Target, Video, MessageSquare, Smartphone, Users, Award, Megaphone,
   TrendingUp, Zap, Bot, Cpu, MousePointer, Palette, Database, ArrowRight, CheckCircle2, X,
   Sparkles, LayoutGrid, Play, ChevronLeft, ChevronRight, Check
-} from 'lucide-react';
+} from '@/lib/icons';
 import { servicesData } from '../data/servicesData';
 
 const iconMap = {

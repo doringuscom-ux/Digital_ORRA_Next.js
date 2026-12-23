@@ -22,7 +22,7 @@ import {
   ArrowRight,
   TrendingUp,
   Award
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminAuditInquiriesPage() {
   const router = useRouter();

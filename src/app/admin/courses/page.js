@@ -18,7 +18,7 @@ import {
   Layers,
   Clock,
   Save
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminCoursesPage() {
   const [courses, setCourses] = useState([]);

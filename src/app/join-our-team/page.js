@@ -19,7 +19,7 @@ import {
   Coffee,
   AlertCircle,
   FileText
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function JoinOurTeamPage() {
   const [jobs, setJobs] = useState([]);

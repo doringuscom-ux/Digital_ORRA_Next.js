@@ -25,7 +25,7 @@ import {
   BookOpen,
   Camera,
   Activity
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminDashboardPage() {
   const router = useRouter();

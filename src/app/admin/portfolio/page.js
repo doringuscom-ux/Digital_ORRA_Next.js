@@ -15,7 +15,7 @@ import {
   X,
   Upload,
   Save
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminPortfolioPage() {
   const [portfolios, setPortfolios] = useState([]);

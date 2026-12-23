@@ -15,7 +15,7 @@ import {
   PhoneCall, 
   BookOpen,
   Tag
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function BlogDetailPage() {
   const params = useParams();

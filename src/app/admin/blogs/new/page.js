@@ -34,7 +34,7 @@ import {
   Globe,
   Search,
   Key
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function CreateNewBlogPage() {
   const router = useRouter();

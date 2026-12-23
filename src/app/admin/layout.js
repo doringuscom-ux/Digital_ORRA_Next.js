@@ -23,7 +23,7 @@ import {
   MapPin,
   HelpCircle,
   BarChart3
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminLayout({ children }) {
   const router = useRouter();

@@ -33,7 +33,7 @@ import {
   Database, 
   Smartphone,
   PhoneCall
-} from 'lucide-react';
+} from '@/lib/icons';
 
 const iconMap = {
   'Share2': Share2,

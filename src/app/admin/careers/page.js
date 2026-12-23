@@ -21,7 +21,7 @@ import {
   Phone,
   Eye,
   Save
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminCareersPage() {
   const [activeTab, setActiveTab] = useState("jobs"); // "jobs" or "applications"

@@ -18,7 +18,7 @@ import {
   Eye,
   Edit,
   Trash2
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminBlogsPage() {
   const router = useRouter();

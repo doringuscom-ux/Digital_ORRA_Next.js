@@ -30,7 +30,7 @@ import {
   ExternalLink,
   Check,
   Eye
-} from 'lucide-react';
+} from '@/lib/icons';
 
 const CAPABILITIES = [
   {

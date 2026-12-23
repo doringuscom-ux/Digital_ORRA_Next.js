@@ -19,7 +19,7 @@ import {
   EyeOff,
   Filter,
   ArrowUpDown
-} from "lucide-react";
+} from "@/lib/icons";
 
 const CATEGORY_OPTIONS = [
   "General",

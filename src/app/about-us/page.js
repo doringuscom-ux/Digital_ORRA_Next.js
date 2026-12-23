@@ -25,7 +25,7 @@ import {
   HeartHandshake,
   MessageCircle,
   Search
-} from 'lucide-react';
+} from '@/lib/icons';
 
 const SERVICES = [
   {

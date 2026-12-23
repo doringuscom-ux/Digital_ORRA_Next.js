@@ -16,7 +16,7 @@ import {
   X,
   Users,
   Image as ImageIcon
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminTeamPage() {
   const [team, setTeam] = useState([]);

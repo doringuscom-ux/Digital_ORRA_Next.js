@@ -20,7 +20,7 @@ import {
   ShieldCheck,
   Code,
   MapPin
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminSeoPage() {
   const [pagesSeo, setPagesSeo] = useState([]);

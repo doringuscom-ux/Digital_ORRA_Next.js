@@ -14,7 +14,7 @@ import {
   Sparkles,
   AlertCircle,
   CheckCircle2
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminLoginPage() {
   const router = useRouter();

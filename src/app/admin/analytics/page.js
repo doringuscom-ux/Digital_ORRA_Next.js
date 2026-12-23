@@ -10,7 +10,7 @@ import {
   RefreshCw,
   ExternalLink,
   Info,
-} from "lucide-react";
+} from "@/lib/icons";
 
 const GA_ID_PATTERN = /^G-[A-Z0-9]{4,20}$/;
 

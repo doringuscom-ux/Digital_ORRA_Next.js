@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { Star, Quote, Loader2, Mail } from 'lucide-react';
+import { Star, Quote, Loader2, Mail } from '@/lib/icons';
 import './ReviewsSection.css';
 
 export default function ReviewsSection() {

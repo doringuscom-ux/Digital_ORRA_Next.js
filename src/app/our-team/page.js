@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import DynamicSeoHead from "../../components/DynamicSeoHead";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/lib/icons";
 
 export default function OurTeamPage() {
   const [team, setTeam] = useState([]);

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { X, Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Phone, User, Globe, Mail } from 'lucide-react';
+import { X, Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Phone, User, Globe, Mail } from '@/lib/icons';
 
 export default function AuditModal({ isOpen, onClose }) {
   const [step, setStep] = useState(1);

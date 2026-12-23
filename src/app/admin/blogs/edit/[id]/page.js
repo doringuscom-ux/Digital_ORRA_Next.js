@@ -36,7 +36,7 @@ import {
   Key,
   ExternalLink,
   Sparkles
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function EditBlogPage() {
   const params = useParams();

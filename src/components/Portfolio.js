@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, Layers, Loader2, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { ExternalLink, Layers, Loader2, X, ChevronLeft, ChevronRight, ZoomIn } from '@/lib/icons';
 import './Portfolio.css';
 
 export default function Portfolio() {

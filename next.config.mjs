@@ -17,6 +17,18 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    // Files in /public have no hash in their name, so cache for a week (not forever).
+    // To replace one immediately for everyone, give it a new file name.
+    return [
+      {
+        source: '/:path*.(webp|png|jpg|jpeg|svg|mp4|webm)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

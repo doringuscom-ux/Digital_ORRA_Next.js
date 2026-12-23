@@ -14,7 +14,7 @@ import {
   ArrowRight,
   GraduationCap,
   Layers
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function SkillDevelopmentWorkshopPage() {
   const [items, setItems] = useState([]);

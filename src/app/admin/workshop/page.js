@@ -16,7 +16,7 @@ import {
   Upload,
   Save,
   Image as ImageIcon
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminWorkshopMediaPage() {
   const [items, setItems] = useState([]);

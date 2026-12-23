@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Zap,
   Award
-} from 'lucide-react';
+} from '@/lib/icons';
 
 const BUDGETS = [
   'Under ₹10,000',

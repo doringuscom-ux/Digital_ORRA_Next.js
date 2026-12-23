@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Eye, Share2 } from 'lucide-react';
+import { Eye, Share2 } from '@/lib/icons';
 import Image from 'next/image';
 
 export default function BlogShareAndViews({ title, author }) {

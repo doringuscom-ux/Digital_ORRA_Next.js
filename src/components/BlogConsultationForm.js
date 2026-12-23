@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { User, Phone, Mail, FileText, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { User, Phone, Mail, FileText, CheckCircle2, Loader2, ArrowRight } from '@/lib/icons';
 
 export default function BlogConsultationForm({ articleTitle, slug }) {
   const [formData, setFormData] = useState({

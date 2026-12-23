@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import DynamicSeoHead from "../../components/DynamicSeoHead";
-import { Copy, Check, ExternalLink, Search, Globe, Layers, BookOpen, MapPin, Sparkles, CheckCircle2 } from "lucide-react";
+import { Copy, Check, ExternalLink, Search, Globe, Layers, BookOpen, MapPin, Sparkles, CheckCircle2 } from "@/lib/icons";
 import { servicesData } from "../../data/servicesData";
 
 export default function HtmlSitemapPage() {

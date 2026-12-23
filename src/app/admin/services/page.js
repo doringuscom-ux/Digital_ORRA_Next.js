@@ -37,7 +37,7 @@ import {
   List,
   ListOrdered,
   Quote
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminServicesPage() {
   const [services, setServices] = useState([]);

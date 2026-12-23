@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import DynamicSeoHead from "../../components/DynamicSeoHead";
-import { ArrowRight, FileText, CheckCircle2, AlertCircle, PhoneCall, Mail } from "lucide-react";
+import { ArrowRight, FileText, CheckCircle2, AlertCircle, PhoneCall, Mail } from "@/lib/icons";
 
 export default function PrivacyPolicyPage() {
   return (

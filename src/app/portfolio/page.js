@@ -14,7 +14,7 @@ import {
   Search,
   Maximize2,
   X
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function PortfolioPage() {
   const [portfolios, setPortfolios] = useState([]);

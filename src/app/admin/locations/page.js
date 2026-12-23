@@ -24,7 +24,7 @@ import {
   ChevronRight,
   Upload,
   Image as ImageIcon
-} from "lucide-react";
+} from "@/lib/icons";
 
 export default function AdminLocationsPage() {
   const [pages, setPages] = useState([]);

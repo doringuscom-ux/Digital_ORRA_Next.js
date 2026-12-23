@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
-import { Target, Layers, Code, CheckCircle, Rocket, Wrench, ShieldCheck, Award, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Target, Layers, Code, CheckCircle, Rocket, Wrench, ShieldCheck, Award, ChevronLeft, ChevronRight } from '@/lib/icons';
 import './ProcessSection.css';
 
 export default function ProcessSection() {

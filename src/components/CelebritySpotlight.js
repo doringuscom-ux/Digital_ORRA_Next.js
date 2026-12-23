@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { Play, Star, ShieldCheck, Sparkles, ArrowLeft, Award, Trophy, Users, TrendingUp, Video } from 'lucide-react';
+import { Play, Star, ShieldCheck, Sparkles, ArrowLeft, Award, Trophy, Users, TrendingUp, Video } from '@/lib/icons';
 
 export default function CelebritySpotlight() {
   const [isPlaying, setIsPlaying] = useState(false);

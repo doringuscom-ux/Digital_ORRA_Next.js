@@ -18,7 +18,7 @@ import {
   Target,
   Layers,
   PhoneCall
-} from 'lucide-react';
+} from '@/lib/icons';
 
 const FAQ_DATA = [
   {

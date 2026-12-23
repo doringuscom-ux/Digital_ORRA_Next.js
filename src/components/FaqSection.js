@@ -10,7 +10,7 @@ import {
   ArrowRight,
   MessageCircleQuestion,
   CheckCircle2
-} from "lucide-react";
+} from "@/lib/icons";
 
 // Default agency FAQs for instant display and fallback
 const DEFAULT_FAQS = [

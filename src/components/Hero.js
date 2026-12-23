@@ -46,24 +46,20 @@ export default function Hero() {
 
       {/* Background Video Layer: Full height with bottom fade so video blends smoothly into background on all screens */}
       <div className="absolute top-0 left-0 right-0 h-full w-full z-0 overflow-hidden bg-[#0A1128] pointer-events-none">
-        {/* Animated Glowing Orbs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-[var(--color-primary-pink)]/25 blur-[120px] animate-pulse"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-600/20 blur-[120px] animate-pulse" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute top-[40%] left-[60%] w-[30%] h-[30%] rounded-full bg-indigo-600/20 blur-[100px] animate-pulse" style={{ animationDelay: "4s" }}></div>
-
         <video
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
+          poster="/hero-bg-poster.webp"
           suppressHydrationWarning
           className="w-full h-full object-cover absolute inset-0 z-20 scale-100"
         >
           {/* Phones/tablets: light 720p H.264, hardware-decoded on every iPhone */}
           <source src="/hero-bg-mobile.mp4" type="video/mp4" media="(max-width: 1024px)" />
-          <source src="/hero-bg.webm" type="video/webm" />
-          <source src="/hero-bg-mobile.mp4" type="video/mp4" />
+          {/* Desktop: 1080p H.264 without audio (the old VP9 file is software-decoded on many PCs) */}
+          <source src="/hero-bg-desktop.mp4" type="video/mp4" />
         </video>
         {/* Deep bottom fade so video never cuts awkwardly across text or buttons */}
         <div className="absolute inset-x-0 bottom-0 h-48 sm:h-64 bg-gradient-to-t from-[#0A1128] via-[#0A1128]/80 to-transparent z-20 pointer-events-none"></div>

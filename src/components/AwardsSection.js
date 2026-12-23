@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Trophy, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { Trophy, ChevronLeft, ChevronRight, Sparkles } from '@/lib/icons';
 
 const AWARDS = [
   {

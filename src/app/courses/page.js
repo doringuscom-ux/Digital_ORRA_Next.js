@@ -24,7 +24,7 @@ import {
   ShieldCheck,
   Zap,
   Laptop
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function CoursesPage() {
   const [activeCat, setActiveCat] = useState("all");

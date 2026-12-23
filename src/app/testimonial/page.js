@@ -14,7 +14,7 @@ import {
   ShieldCheck, 
   Sparkles,
   MapPin
-} from 'lucide-react';
+} from '@/lib/icons';
 
 export default function TestimonialPage() {
   const [reviews, setReviews] = useState([]);
