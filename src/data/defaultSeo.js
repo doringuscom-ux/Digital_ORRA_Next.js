@@ -151,6 +151,16 @@ export const defaultPagesSeo = [
     robots: "index, follow"
   },
   {
+    pagePath: "/employee-policies",
+    pageName: "Employee Policies",
+    metaTitle: "Employee Policies | Digital ORRA",
+    metaDescription: "Digital ORRA office circular and employee rules & regulations: timings, leave policy, conduct and notice period. Read online or download the PDFs.",
+    metaKeywords: "employee policies, office circular, rules and regulations, digital orra",
+    ogImage: "/DO JPG.jpeg",
+    canonicalUrl: "https://digitalorra.com/employee-policies",
+    robots: "noindex, follow"
+  },
+  {
     pagePath: "/scan-qr",
     pageName: "Scan QR Portal",
     metaTitle: "Scan QR - Digital ORRA | Connect With Us",

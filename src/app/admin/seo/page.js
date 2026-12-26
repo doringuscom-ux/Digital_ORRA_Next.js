@@ -173,6 +173,7 @@ export default function AdminSeoPage() {
         "/testimonial",
         "/skill-development-workshop",
         "/privacy-policy",
+        "/employee-policies",
         "/academy",
         "/it-company",
         "/scan-qr"

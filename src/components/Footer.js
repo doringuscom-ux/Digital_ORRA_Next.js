@@ -166,6 +166,7 @@ export default function Footer({ hideCta = false }) {
                   { name: 'Our Services', href: '/services' },
                   { name: 'Our Team', href: '/our-team' },
                   { name: 'Join Our Team', href: '/join-our-team' },
+                  { name: 'Employee Policies', href: '/employee-policies' },
                   { name: 'Contact Us', href: '/contact' }
                 ].map((item) => (
                   <li key={item.name}>

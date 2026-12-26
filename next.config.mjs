@@ -27,6 +27,11 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
         ],
       },
+      // Employee documents: open to anyone with the link, but kept out of Google (like /employee-policies)
+      {
+        source: '/:file(Digital-Orra-Office-Circular.pdf|Digital-Orra-Employee-Rules-and-Regulations.pdf)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
     ];
   },
   async redirects() {
