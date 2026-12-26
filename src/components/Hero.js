@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Certified from './Certified';
 
@@ -48,6 +48,56 @@ function TypingText() {
   );
 }
 
+// iPhones refuse autoplay in Low Power Mode and can leave the video paused after
+// switching apps. Retry then, and on the first tap, which iOS always allows.
+function HeroVideo() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const gestures = ["touchend", "click", "keydown"];
+    const play = () => {
+      if (video.paused && !document.hidden) video.play().catch(() => {});
+    };
+    const stopWaitingForTap = () => gestures.forEach((g) => document.removeEventListener(g, play));
+
+    gestures.forEach((g) => document.addEventListener(g, play, { passive: true }));
+    video.addEventListener("playing", stopWaitingForTap, { once: true });
+    document.addEventListener("visibilitychange", play);
+    window.addEventListener("pageshow", play);
+    if (video.paused) play();
+    else stopWaitingForTap();
+
+    return () => {
+      stopWaitingForTap();
+      video.removeEventListener("playing", stopWaitingForTap);
+      document.removeEventListener("visibilitychange", play);
+      window.removeEventListener("pageshow", play);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      poster="/hero-bg-poster.webp"
+      suppressHydrationWarning
+      className="hero-video w-full h-full object-cover absolute inset-0 z-20 scale-100"
+    >
+      {/* Phones/tablets: light 720p H.264, hardware-decoded on every iPhone */}
+      <source src="/hero-bg-mobile.mp4" type="video/mp4" media="(max-width: 1024px)" />
+      {/* Desktop: 1080p H.264 without audio (the old VP9 file is software-decoded on many PCs) */}
+      <source src="/hero-bg-desktop.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
 export default function Hero() {
   const prefix = "Transforming Ideas into ";
 
@@ -56,21 +106,7 @@ export default function Hero() {
 
       {/* Background Video Layer: Full height with bottom fade so video blends smoothly into background on all screens */}
       <div className="absolute top-0 left-0 right-0 h-full w-full z-0 overflow-hidden bg-[#0A1128] pointer-events-none">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/hero-bg-poster.webp"
-          suppressHydrationWarning
-          className="w-full h-full object-cover absolute inset-0 z-20 scale-100"
-        >
-          {/* Phones/tablets: light 720p H.264, hardware-decoded on every iPhone */}
-          <source src="/hero-bg-mobile.mp4" type="video/mp4" media="(max-width: 1024px)" />
-          {/* Desktop: 1080p H.264 without audio (the old VP9 file is software-decoded on many PCs) */}
-          <source src="/hero-bg-desktop.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo />
         {/* Deep bottom fade so video never cuts awkwardly across text or buttons */}
         <div className="absolute inset-x-0 bottom-0 h-48 sm:h-64 bg-gradient-to-t from-[#0A1128] via-[#0A1128]/80 to-transparent z-20 pointer-events-none"></div>
       </div>

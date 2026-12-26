@@ -403,3 +403,9 @@ html { zoom: var(--z); }
   .home-sections > #faq { --cv-h: 1091px; }
   .home-sections > footer { --cv-h: 730px; }
 }
+
+/* Background video: hide the big play button iOS draws when it blocks autoplay */
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
