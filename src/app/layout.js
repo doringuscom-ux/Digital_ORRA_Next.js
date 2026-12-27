@@ -4,6 +4,7 @@ import "./globals.css";
 import GlobalImageSeoObserver from "../components/GlobalImageSeoObserver";
 import { getSiteSettings } from "../lib/getSiteSettings";
 import GaPageViewTracker from "../components/GaPageViewTracker";
+import { EARLY_CLICK_SCRIPT } from "../lib/earlyClickScript";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -114,6 +115,8 @@ export default async function RootLayout({ children }) {
       className={`${outfit.variable} h-full antialiased`}
     >
       <head>
+        {/* Remembers taps on "Free Audit" made before the page's JavaScript has loaded */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY_CLICK_SCRIPT }} />
         <meta name="google-site-verification" content="gs2DVScH_akuk5X8gCMvYW4cSiS-R7MP7uYoFVCBg04" />
         <script
           type="application/ld+json"

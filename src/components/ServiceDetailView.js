@@ -7,6 +7,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import DynamicSeoHead from './DynamicSeoHead';
 import AuditModal from './AuditModal';
+import { useEarlyClick } from '@/lib/useEarlyClick';
 import { servicesData } from '../data/servicesData';
 import { 
   ArrowRight, 
@@ -59,6 +60,7 @@ export default function ServiceDetailView({ initialService, slug }) {
   const [service, setService] = useState(initialService);
   const [openFaq, setOpenFaq] = useState(0);
   const [auditModalOpen, setAuditModalOpen] = useState(false);
+  useEarlyClick('service-audit', () => setAuditModalOpen(true));
 
   React.useEffect(() => {
     async function fetchDetail() {
@@ -144,6 +146,7 @@ export default function ServiceDetailView({ initialService, slug }) {
                 <div className="flex flex-wrap items-center gap-4">
                   <button
                     type="button"
+                    data-early-click="service-audit"
                     onClick={() => setAuditModalOpen(true)}
                     className="btn-glow-pink px-8 py-3.5 text-sm sm:text-base font-extrabold rounded-full inline-flex items-center gap-2 shadow-[0_0_25px_rgba(255,51,153,0.4)] hover:scale-105 transition-all cursor-pointer"
                   >

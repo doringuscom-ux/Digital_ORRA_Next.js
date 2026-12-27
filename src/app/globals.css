@@ -409,3 +409,8 @@ html { zoom: var(--z); }
   display: none !important;
   -webkit-appearance: none;
 }
+
+/* Lock page scroll while the mobile menu (Navbar) is open */
+@media (max-width: 1023.98px) {
+  body:has(.mobile-menu[open]) { overflow: hidden; }
+}
