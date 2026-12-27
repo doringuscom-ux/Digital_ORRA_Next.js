@@ -24,6 +24,7 @@ import {
   HelpCircle,
   BarChart3
 } from "@/lib/icons";
+import { adminFetch } from "@/lib/adminFetch";
 
 export default function AdminLayout({ children }) {
   const router = useRouter();
@@ -65,7 +66,7 @@ export default function AdminLayout({ children }) {
     async function loadSidebarCounts() {
       try {
         const [cRes, bRes, crRes, gRes, carRes, sRes, rRes, pRes, wRes, lRes, faqRes] = await Promise.all([
-          fetch("/api/contact").catch(() => null),
+          adminFetch("/api/contact").catch(() => null),
           fetch("/api/blogs").catch(() => null),
           fetch("/api/courses").catch(() => null),
           fetch("/api/gallery").catch(() => null),

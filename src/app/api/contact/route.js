@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/dbConnect";
+import { verifyAdmin } from "@/lib/auth";
 import Contact from "@/models/Contact";
 
-// GET /api/contact
-export async function GET() {
+// GET /api/contact (admin only)
+export async function GET(req) {
   try {
+    const authCheck = verifyAdmin(req);
+    if (authCheck.error) {
+      return NextResponse.json({ success: false, message: authCheck.error }, { status: authCheck.status });
+    }
+
     await dbConnect();
     const inquiries = await Contact.find().sort({ createdAt: -1 });
     return NextResponse.json({

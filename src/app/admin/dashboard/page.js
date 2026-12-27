@@ -26,6 +26,7 @@ import {
   Camera,
   Activity
 } from "@/lib/icons";
+import { adminFetch } from "@/lib/adminFetch";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function AdminDashboardPage() {
     async function loadData() {
       try {
         const [contactRes, blogsRes, coursesRes, galleryRes, careersRes, servicesRes] = await Promise.all([
-          fetch("/api/contact").catch(() => null),
+          adminFetch("/api/contact").catch(() => null),
           fetch("/api/blogs").catch(() => null),
           fetch("/api/courses").catch(() => null),
           fetch("/api/gallery").catch(() => null),

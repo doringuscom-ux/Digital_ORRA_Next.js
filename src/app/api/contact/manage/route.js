@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/dbConnect";
+import { verifyAdmin } from "@/lib/auth";
 import Contact from "@/models/Contact";
 
-// PATCH /api/contact - Update status
+// PATCH /api/contact (admin only) - Update status
 export async function PATCH(req) {
   try {
+    const authCheck = verifyAdmin(req);
+    if (authCheck.error) {
+      return NextResponse.json({ success: false, message: authCheck.error }, { status: authCheck.status });
+    }
+
     const { id, status } = await req.json();
 
     if (!id || !status) {
@@ -41,9 +47,14 @@ export async function PATCH(req) {
   }
 }
 
-// DELETE /api/contact - Delete an inquiry
+// DELETE /api/contact (admin only) - Delete an inquiry
 export async function DELETE(req) {
   try {
+    const authCheck = verifyAdmin(req);
+    if (authCheck.error) {
+      return NextResponse.json({ success: false, message: authCheck.error }, { status: authCheck.status });
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
 

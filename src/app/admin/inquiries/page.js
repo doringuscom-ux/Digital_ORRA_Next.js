@@ -21,6 +21,7 @@ import {
   AlertCircle,
   ChevronDown
 } from "@/lib/icons";
+import { adminFetch } from "@/lib/adminFetch";
 
 export default function ContactInquiriesPage() {
   const router = useRouter();
@@ -51,7 +52,7 @@ export default function ContactInquiriesPage() {
 
     async function loadInquiries() {
       try {
-        const res = await fetch("/api/contact");
+        const res = await adminFetch("/api/contact");
         if (res.ok) {
           const json = await res.json();
           const list = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
@@ -78,7 +79,7 @@ export default function ContactInquiriesPage() {
   const handleUpdateStatus = async (id, newStatus) => {
     setActionLoading(true);
     try {
-      const res = await fetch("/api/contact/manage", {
+      const res = await adminFetch("/api/contact/manage", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: newStatus }),
@@ -109,7 +110,7 @@ export default function ContactInquiriesPage() {
 
     setActionLoading(true);
     try {
-      const res = await fetch(`/api/contact/manage?id=${id}`, {
+      const res = await adminFetch(`/api/contact/manage?id=${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
