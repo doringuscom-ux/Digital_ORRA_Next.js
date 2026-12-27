@@ -355,22 +355,24 @@ export default function ContactInquiriesPage() {
                 {/* Quick Contact & Action Buttons */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Email Action */}
-                  <a
-                    href={`mailto:${selectedInquiry.email}`}
-                    className="flex items-center gap-3 p-4 rounded-2xl bg-[#0A1128]/70 border border-white/10 hover:border-cyan-400/50 transition-all group"
-                  >
-                    <div className="p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400 group-hover:scale-105 transition-transform">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div className="overflow-hidden">
-                      <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider">
-                        Send Email
-                      </span>
-                      <span className="text-xs sm:text-sm font-semibold text-white truncate block">
-                        {selectedInquiry.email}
-                      </span>
-                    </div>
-                  </a>
+                  {selectedInquiry.email && (
+                    <a
+                      href={`mailto:${selectedInquiry.email}`}
+                      className="flex items-center gap-3 p-4 rounded-2xl bg-[#0A1128]/70 border border-white/10 hover:border-cyan-400/50 transition-all group"
+                    >
+                      <div className="p-2.5 rounded-xl bg-cyan-500/15 text-cyan-400 group-hover:scale-105 transition-transform">
+                        <Mail className="w-5 h-5" />
+                      </div>
+                      <div className="overflow-hidden">
+                        <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider">
+                          Send Email
+                        </span>
+                        <span className="text-xs sm:text-sm font-semibold text-white truncate block">
+                          {selectedInquiry.email}
+                        </span>
+                      </div>
+                    </a>
+                  )}
 
                   {/* Phone / Call Action */}
                   {selectedInquiry.phone ? (

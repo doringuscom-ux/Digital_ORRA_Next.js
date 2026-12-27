@@ -1,6 +1,6 @@
 /**
  * Text of the two HR documents shown on /employee-policies.
- * The downloadable PDFs live in /public. When a PDF changes, update its text here too.
+ * The PDFs live in /private and are sent by /api/policy-download after the visitor fills the form. When a PDF changes, update its text here too.
  *
  * Block types: { list }, { text }, { note }, { heading }, { table }.
  * A list item is a string, or { label, text } for a bold lead-in.
@@ -11,7 +11,7 @@ export const employeePolicies = [
     title: "Office Circular",
     subtitle: "Effective Immediate",
     summary: "Working days, office timings, leave policy, notice period, bonus and performance policy.",
-    pdf: "/Digital-Orra-Office-Circular.pdf",
+    file: "Digital-Orra-Office-Circular.pdf",
     sections: [
       { title: "Working Days", blocks: [{ list: ["Monday to Saturday"] }] },
       {
@@ -182,7 +182,7 @@ export const employeePolicies = [
     title: "Employee Rules & Regulations",
     subtitle: "Code of Conduct",
     summary: "Attendance, client handling, confidentiality, office discipline, company assets and disciplinary action.",
-    pdf: "/Digital-Orra-Employee-Rules-and-Regulations.pdf",
+    file: "Digital-Orra-Employee-Rules-and-Regulations.pdf",
     sections: [
       {
         title: "Attendance & Punctuality",

@@ -1,8 +1,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PolicyDownload from "@/components/PolicyDownload";
 import { getSeoMetadata } from "@/lib/getSeoMetadata";
 import { employeePolicies } from "@/data/employeePolicies";
-import { AlertCircle, Download, ExternalLink, FileText } from "@/lib/icons";
+import { AlertCircle, FileText } from "@/lib/icons";
 
 export async function generateMetadata() {
   return await getSeoMetadata("/employee-policies");
@@ -65,35 +66,6 @@ function Block({ block }) {
   );
 }
 
-function DownloadButton({ doc }) {
-  return (
-    <a
-      href={doc.pdf}
-      download
-      aria-label={`Download ${doc.title} PDF`}
-      className="btn-glow-pink px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2.5"
-    >
-      <Download className="w-4 h-4" />
-      <span>Download PDF</span>
-    </a>
-  );
-}
-
-function OpenButton({ doc }) {
-  return (
-    <a
-      href={doc.pdf}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Open ${doc.title} PDF in a new tab`}
-      className="px-6 py-3.5 rounded-full text-sm font-bold inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
-    >
-      <ExternalLink className="w-4 h-4 text-cyan-300" />
-      <span>View PDF</span>
-    </a>
-  );
-}
-
 export default function EmployeePoliciesPage() {
   return (
     <main className="min-h-screen bg-[#070D1E] text-white selection:bg-pink-500 selection:text-white relative flex flex-col justify-between">
@@ -128,8 +100,7 @@ export default function EmployeePoliciesPage() {
                 </div>
               </div>
               <div className="mt-auto flex flex-wrap gap-3">
-                <DownloadButton doc={doc} />
-                <OpenButton doc={doc} />
+                <PolicyDownload docId={doc.id} title={doc.title} />
               </div>
             </div>
           ))}
@@ -143,7 +114,7 @@ export default function EmployeePoliciesPage() {
                 <p className="mt-2 text-sm text-pink-400 font-bold">{doc.subtitle}</p>
               </div>
               <div className="flex-shrink-0">
-                <DownloadButton doc={doc} />
+                <PolicyDownload docId={doc.id} title={doc.title} />
               </div>
             </div>
 

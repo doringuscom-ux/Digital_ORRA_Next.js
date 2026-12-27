@@ -9,9 +9,9 @@ const contactSchema = new mongoose.Schema(
     },
     email: {
       type: String,
-      required: [true, "Email is required"],
       trim: true,
       lowercase: true,
+      default: "", // PDF download leads only have a phone number
     },
     phone: {
       type: String,

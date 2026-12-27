@@ -410,7 +410,8 @@ html { zoom: var(--z); }
   -webkit-appearance: none;
 }
 
-/* Lock page scroll while the mobile menu (Navbar) is open */
+/* Lock page scroll while the mobile menu (Navbar) or a popup form is open */
+body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 1023.98px) {
   body:has(.mobile-menu[open]) { overflow: hidden; }
 }

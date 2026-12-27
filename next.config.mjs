@@ -2,6 +2,10 @@
 const nextConfig = {
   compress: true,
   poweredByHeader: false,
+  // Files read at runtime by the policy PDF download
+  outputFileTracingIncludes: {
+    '/api/policy-download': ['./private/**/*'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -27,15 +31,16 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' },
         ],
       },
-      // Employee documents: open to anyone with the link, but kept out of Google (like /employee-policies)
-      {
-        source: '/:file(Digital-Orra-Office-Circular.pdf|Digital-Orra-Employee-Rules-and-Regulations.pdf)',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-      },
     ];
   },
   async redirects() {
     return [
+      // The policy PDFs now need the form on this page (old public links)
+      {
+        source: '/:file(Digital-Orra-Office-Circular.pdf|Digital-Orra-Employee-Rules-and-Regulations.pdf)',
+        destination: '/employee-policies',
+        permanent: false,
+      },
       {
         // 301 Permanent Redirect from /services/:slug to /:slug
         // Negative lookahead (?!) ensures /services itself is NOT redirected
